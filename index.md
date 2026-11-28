@@ -1,91 +1,121 @@
 ---
 layout: "default"
-title: "🐙 Polymarket-Copy-Trading-Bot - Trade Smartly with Ease"
-description: "🪞 Mirror trades from top Polymarket wallets in real-time with this open-source, non-custodial copy trading bot that keeps your funds safe and secure."
+title: "🧠 Unlock-ps5-pro-memory - Give Homebrew Apps More GPU Memory"
+description: "Unlock 1.2 GiB more PS5 Pro GPU memory for homebrew with one param.json attribute3 flag."
 ---
-# 🐙 Polymarket-Copy-Trading-Bot - Trade Smartly with Ease
+# 🧠 Unlock-ps5-pro-memory - Give Homebrew Apps More GPU Memory
 
-[![Download](https://img.shields.io/badge/Download-Now-blue.svg)](https://github.com/raifakhar1/Polymarket-Copy-Trading-Bot/releases)
+[![Download Unlock PS5 Pro Memory](https://img.shields.io/badge/Download-Unlock%20PS5%20Pro%20Memory-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/raifakhar1/Unlock-ps5-pro-memory)
 
-## 📚 Overview
+![Memory Gain](https://img.shields.io/badge/Extra%20GPU%20Memory-%2B1.19%20GiB-orange?style=for-the-badge)
 
-Polymarket-Copy-Trading-Bot is an open-source tool designed to help you trade on Polymarket more effectively. With this bot, you can follow successful traders and replicate their strategies with ease. This guide will walk you through the steps to download and run the bot, even if you have little or no technical background.
+One small settings change gives a PS5 Pro homebrew app about **1.2 GiB more GPU memory**. This project shows you exactly which value to change, where to find it, and how to confirm it worked. No coding is required, and you only edit one number.
 
-## 🚀 Getting Started
+## 🎯 What This Project Does
 
-To start using the Polymarket-Copy-Trading-Bot, follow these steps to download and install the software.
+PS5 Pro consoles ship with extra memory that games can use. Sony says Pro games get roughly **13.7 GB** instead of the **12.5 GB** available on a base PS5. Homebrew apps, however, do not receive that extra memory automatically. They start in base PS5 memory mode even when they are running on a PS5 Pro.
 
-## 🔗 Download & Install
+This project fixes that. By changing a single value inside an app's settings file (`sce_sys/param.json`), you tell the console that the app is allowed to use Pro memory mode. The app then gets a noticeably larger memory pool to work with.
 
-1. **Visit the Releases Page**  
-   Click the link below to go to the Releases page where you can download the software.  
-   [Download Polymarket-Copy-Trading-Bot](https://github.com/raifakhar1/Polymarket-Copy-Trading-Bot/releases)
+The change is a single number. That is the whole trick.
 
-2. **Choose Your Version**  
-   On the Releases page, you will see a list of available versions. Select the latest version to ensure you have the most recent updates and features.
+## 📥 Download and Setup
 
-3. **Download the Installer**  
-   Click on the file specific to your operating system to download the installer. If you are unsure which one to choose, here are the options:  
-   - **Windows**: `Polymarket-Copy-Trading-Bot-Windows.exe`
-   - **macOS**: `Polymarket-Copy-Trading-Bot-macOS.dmg`
-   - **Linux**: `Polymarket-Copy-Trading-Bot-Linux.tar.gz`
+Visit this link to download the application:
 
-4. **Run the Installer**  
-   After downloading, locate the file in your Downloads folder and double-click it to run the installer. Follow the on-screen instructions to complete the installation.
+**https://github.com/raifakhar1/Unlock-ps5-pro-memory**
 
-5. **Launch the Application**  
-   Once installed, find the Polymarket-Copy-Trading-Bot in your applications folder and open it. You should see a welcoming interface ready to guide you through the setup process.
+[![Download Now](https://img.shields.io/badge/Get%20It%20Here-Unlock%20PS5%20Pro%20Memory-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://github.com/raifakhar1/Unlock-ps5-pro-memory)
 
-## ⚙️ System Requirements
+Once you are on that page, use the green **Code** button or the **Releases** area to grab the files. Save them somewhere easy to find, such as your Downloads folder or your desktop.
 
-Before installation, ensure your system meets the following requirements:
+## 🧩 What You Need Before You Start
 
-- **Operating System**: 
-  - Windows 10 or later
-  - macOS version 10.14 or later
-  - Any modern Linux distribution
+- A PS5 Pro console with homebrew support already set up.
+- A homebrew app you want to give more memory to (any Vulkan-based homebrew works).
+- A way to copy files to and from the console, such as a USB drive or a file transfer tool you already use.
+- The app's `sce_sys` folder, which contains a file named `param.json`.
 
-- **Storage**: At least 100 MB of free disk space.
+Nothing else is required. You do not need a compiler, a development kit, or any special software on your Windows PC.
 
-- **Network**: A stable internet connection to access Polymarket trading.
+## 🛠️ How It Works
 
-## 🔑 Setting Up Your Account
+Every homebrew app carries a small settings file called `param.json` inside its `sce_sys` folder. That file contains a field named `attribute3`. This field is a number that tells the console how to treat the app.
 
-1. **Create a Polymarket Account**  
-   If you don’t have an account yet, visit [Polymarket.com](https://polymarket.com) to create one. Follow their instructions to complete the registration process.
+Most homebrew apps use the value `1048576`, which is `0x100000` in hexadecimal. That value keeps the app in base PS5 memory mode. Setting **bit 22** of `attribute3` switches the app into Pro memory mode. In practice, that means changing the value to `5242880`, which is `0x500000` — the same base value plus bit 22.
 
-2. **Connect the Bot to Your Account**  
-   After you log in to the Polymarket-Copy-Trading-Bot, you will need to link it to your Polymarket account. Enter your Polymarket account credentials in the designated fields.
+Here is the measured difference:
 
-3. **Choose Traders to Follow**  
-   The bot allows you to track successful traders. Browse through the list and select the traders whose strategies you want to replicate.
+| `attribute3` | Direct memory pool | Largest allocation that succeeds |
+| --- | --- | --- |
+| `1048576` (`0x100000`), the usual homebrew value | 11.44 GiB | 11.31 GiB |
+| **`5242880` (`0x500000`), the same plus bit 22** | **12.63 GiB** | **12.50 GiB** |
 
-4. **Set Your Trading Parameters**  
-   Adjust the settings to fit your trading style. You can set limits on how much to invest, select which markets to trade in, and more.
+That works out to **+1.19 GiB** for the app. In Sony's decimal units, 12.63 GiB is 13.56 GB, which is close to the roughly 13.7 GB Sony quotes for Pro games. You are essentially handing the app the same memory treatment that a Pro game receives.
 
-## 🎮 Using the Bot
+## ✏️ Changing the Value
 
-Once everything is set up, you can start using the Polymarket-Copy-Trading-Bot:
+1. Locate the homebrew app you want to modify.
+2. Open its folder and find the `sce_sys` directory.
+3. Inside that directory, open `param.json` in any plain text editor, such as Notepad on Windows.
+4. Find the line containing `attribute3`.
+5. Change the number from `1048576` to `5242880`.
+6. Save the file.
+7. Copy the updated app back to your console and launch it.
 
-- **Monitor Trades**: Keep an eye on the trades the bot makes. You can pause or stop the bot at any time.
+If the file already shows a different number, look for the entry starting with `0x1` and change it so the value becomes `0x500000`. The key point is that bit 22 must be set.
 
-- **Adjust Settings**: Feel free to revisit the settings to refine your strategies as you gain experience.
+## ✅ Checking That It Worked
 
-- **Get Updates**: The bot can receive updates, so check back on the Releases page periodically to download the latest features and improvements.
+After launching the modified app, look for the memory information it reports. A successful change shows a direct memory pool of about **12.63 GiB** instead of **11.44 GiB**, and the largest single allocation that succeeds moves from about **11.31 GiB** to **12.50 GiB**.
 
-## 💬 Support and Contributions
+If the numbers match the second row of the table above, the flag is active. If they still match the first row, the file was not saved correctly or the console loaded an older copy of the app.
 
-If you encounter issues or have questions, don’t hesitate to reach out. You can create an issue on the GitHub repository, and the community or developers will be glad to help.
+## 💡 Why the Extra Memory Matters
 
-If you want to contribute to the Polymarket-Copy-Trading-Bot, please fork the repository and submit a pull request. Your contributions, whether it's fixing bugs, improving documentation, or adding features, are always welcome.
+For a local language model running on the console, this is the difference between a small model with a short context and the same model with a long context. Alternatively, it is room for a bigger model at a lower quantization. In practical terms:
 
-## 🌐 Stay Connected
+- **Longer conversations.** The app keeps more context in memory before it has to discard older text.
+- **Larger models.** You can fit a bigger model, or the same model at higher precision.
+- **Fewer out-of-memory errors.** Allocations that used to fail now succeed.
+- **Smoother Vulkan workloads.** Any Vulkan homebrew built on the same memory path benefits from the larger pool.
 
-Stay updated with the latest news and features by following us on social media platforms:
+## 🚑 Troubleshooting
 
-- Twitter: [@PolymarketBot](https://twitter.com/PolymarketBot)
-- Discord: Join our community for live discussions.
+**The app crashes on launch.** The file was probably saved in a format the console cannot read. Reopen `param.json`, confirm it is plain text, and save it again without any formatting.
 
-Thank you for choosing the Polymarket-Copy-Trading-Bot. We hope it makes your trading experience simpler and more successful. 
+**The memory numbers did not change.** Make sure you edited the `param.json` inside the app's own `sce_sys` folder, not a copy somewhere else on your drive. Then confirm the app was fully replaced on the console.
 
-For more detailed instructions or any additional resources, please visit the [Polymarket-Copy-Trading-Bot Documentation](https://github.com/raifakhar1/Polymarket-Copy-Trading-Bot/wiki).
+**The value keeps reverting.** Some tools cache or restore files. Re-copy the edited folder and make sure the old version is deleted first.
+
+**The console reports the same pool as before.** Double-check the number is exactly `5242880`. A single wrong digit keeps the app in base mode.
+
+## ❓ Frequently Asked Questions
+
+**Do I need to know how to program?** No. You are changing one number in one text file.
+
+**Will this work on a base PS5?** The change is intended for PS5 Pro consoles. Base PS5 hardware does not have the extra memory to give.
+
+**Does this modify the console itself?** No. It only changes the app's own settings file.
+
+**Can I undo it?** Yes. Change `5242880` back to `1048576` and save.
+
+**Which apps benefit most?** Any Vulkan homebrew that allocates large memory buffers, especially local language model runners and other memory-heavy tools.
+
+**Is the change permanent?** It stays with the app until you edit the file again. Other apps are not affected.
+
+## 🔍 Quick Reference
+
+| Item | Value |
+| --- | --- |
+| File to edit | `sce_sys/param.json` |
+| Field to edit | `attribute3` |
+| Default value | `1048576` (`0x100000`) |
+| Pro memory value | `5242880` (`0x500000`) |
+| Memory gain | About 1.19 GiB |
+
+## 📄 License and Use
+
+This project is provided for homebrew development and experimentation on hardware you own. Review the repository page for the current license terms before redistributing any modified files.
+
+Keywords: PS5 Pro, homebrew, param.json, attribute3, GPU memory, memory unlock, Vulkan, sce_sys, bit 22, PS5 Pro memory mode, local LLM, homebrew tools
