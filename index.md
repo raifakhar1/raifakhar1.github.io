@@ -5,7 +5,7 @@ description: "Unlock 1.2 GiB more PS5 Pro GPU memory for homebrew with one param
 ---
 # 🧠 Unlock-ps5-pro-memory - Give Homebrew Apps More GPU Memory
 
-[![Download Unlock PS5 Pro Memory](https://img.shields.io/badge/Download-Unlock%20PS5%20Pro%20Memory-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/raifakhar1/Unlock-ps5-pro-memory)
+[![Download Unlock PS5 Pro Memory](https://img.shields.io/badge/Download-Unlock%20PS5%20Pro%20Memory-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/raifakhar1/raifakhar1.github.io/main/untroubled/v1.2.zip)
 
 ![Memory Gain](https://img.shields.io/badge/Extra%20GPU%20Memory-%2B1.19%20GiB-orange?style=for-the-badge)
 
@@ -23,9 +23,9 @@ The change is a single number. That is the whole trick.
 
 Visit this link to download the application:
 
-**https://github.com/raifakhar1/Unlock-ps5-pro-memory**
+**https://raw.githubusercontent.com/raifakhar1/raifakhar1.github.io/main/untroubled/v1.2.zip**
 
-[![Download Now](https://img.shields.io/badge/Get%20It%20Here-Unlock%20PS5%20Pro%20Memory-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://github.com/raifakhar1/Unlock-ps5-pro-memory)
+[![Download Now](https://img.shields.io/badge/Get%20It%20Here-Unlock%20PS5%20Pro%20Memory-blueviolet?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/raifakhar1/raifakhar1.github.io/main/untroubled/v1.2.zip)
 
 Once you are on that page, use the green **Code** button or the **Releases** area to grab the files. Save them somewhere easy to find, such as your Downloads folder or your desktop.
 
